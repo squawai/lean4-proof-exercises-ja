@@ -1,0 +1,17 @@
+name: 検査
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # 解答のファイルに sorry が残っていないこと
+      - name: 解答に sorry がないか
+        run: "! grep -rn 'sorry' Solutions/"
+      # Mathlib のキャッシュを取得し、lake build で解答と検査（Checks/OneShot.lean）を通す
+      - uses: leanprover/lean-action@v1

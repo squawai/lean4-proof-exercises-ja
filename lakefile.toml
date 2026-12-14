@@ -1,0 +1,28 @@
+name = "lean4-proof-exercises-ja"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Exercises", "Solutions", "Checks"]
+# Mathlib はモジュールシステム向けだが、この問題集のファイルは使わない。その警告を出さない
+allowNonModules = true
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Exercises"
+globs = ["Exercises.+"]
+
+[[lean_lib]]
+name = "Solutions"
+globs = ["Solutions.+"]
+
+[[lean_lib]]
+name = "Checks"
+globs = ["Checks.+"]
